@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bhf2tauueaief"]
+
+[ext_resource type="Script" uid="uid://qsl26iojxgqm" path="res://menu.gd" id="1_ouk20"]
+[ext_resource type="Script" uid="uid://d0ldvqgxke63h" path="res://v_box_container.gd" id="2_mae5d"]
+
+[node name="Menu" type="Control" unique_id=1780701294]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ouk20")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=890916963]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -54.5
+offset_top = -29.0
+offset_right = 54.5
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+script = ExtResource("2_mae5d")
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=644635028]
+layout_mode = 2
+text = "Cursor Escape"
+
+[node name="start" type="Button" parent="VBoxContainer" unique_id=952081496]
+layout_mode = 2
+text = "START"
+
+[connection signal="pressed" from="VBoxContainer/start" to="." method="_on_start_pressed"]

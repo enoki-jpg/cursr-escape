@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bxxcnh5fc75q2"]
+
+[ext_resource type="Texture2D" uid="uid://txkh1idb2jrm" path="res://icon.svg" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://bjtvw5xvtcthe" path="res://player.gd" id="1_ig7tw"]
+
+[node name="Main" type="Node2D" unique_id=478612824]
+
+[node name="background" type="ColorRect" parent="." unique_id=894785379]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(1, 0, 0.4801798, 1)
+
+[node name="Player" type="Sprite2D" parent="." unique_id=225111213]
+texture = ExtResource("1_0xm2m")
+centered = false
+script = ExtResource("1_ig7tw")

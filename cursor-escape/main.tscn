@@ -1,16 +1,42 @@
 [gd_scene format=3 uid="uid://bxxcnh5fc75q2"]
 
 [ext_resource type="Texture2D" uid="uid://txkh1idb2jrm" path="res://icon.svg" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://cvakesd2cwep1" path="res://main.gd" id="1_h2yge"]
 [ext_resource type="Script" uid="uid://bjtvw5xvtcthe" path="res://player.gd" id="1_ig7tw"]
 
 [node name="Main" type="Node2D" unique_id=478612824]
+script = ExtResource("1_h2yge")
 
 [node name="background" type="ColorRect" parent="." unique_id=894785379]
 offset_right = 1152.0
 offset_bottom = 648.0
 color = Color(1, 0, 0.4801798, 1)
 
+[node name="Start" type="ColorRect" parent="." unique_id=1764542830]
+offset_left = 988.0
+offset_top = 453.0
+offset_right = 1088.0
+offset_bottom = 553.0
+color = Color(1, 0.8635065, 0.094659686, 1)
+
+[node name="Goal" type="ColorRect" parent="." unique_id=383352767]
+offset_left = 141.0
+offset_top = 453.0
+offset_right = 241.0
+offset_bottom = 553.0
+color = Color(0, 1, 0.66057444, 1)
+
 [node name="Player" type="Sprite2D" parent="." unique_id=225111213]
+scale = Vector2(0.4, 0.4)
 texture = ExtResource("1_0xm2m")
 centered = false
 script = ExtResource("1_ig7tw")
+
+[node name="Ghost" type="Sprite2D" parent="." unique_id=2019991262]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("1_0xm2m")
+centered = false
+
+[node name="Info" type="Label" parent="." unique_id=94232764]
+offset_right = 40.0
+offset_bottom = 23.0

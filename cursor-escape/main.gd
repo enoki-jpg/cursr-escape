@@ -3,6 +3,8 @@ extends Node2D
 static var gap = 30
 static var hit = 30
 
+const HEAD_START = 60 # frames before ghosts appear (60 = 1 second)
+
 var running = false
 var over = false
 var choosing = false
@@ -11,6 +13,7 @@ var runs = []
 var ghosts = []
 var frame = 0
 var total_time = 0.0
+var time_left = 0.0
 var wave = 1
 @onready var spacing = gap
 @onready var reach = hit
@@ -40,16 +43,18 @@ func _physics_process(delta):
 			running = true
 			run = []
 			frame = 0
+			time_left = time_limit()
 		return
 
 	run.append(mouse)
 	frame += 1
 	total_time += delta
-	$Info.text = "Wave %d   Time %.1f" % [wave, total_time]
+	time_left -= delta
+	$Info.text = "Wave %d   %.1fs left" % [wave, max(time_left, 0.0)]
 
 	var caught = false
 	for i in runs.size():
-		var step = frame - spacing * (i + 1)
+		var step = frame - HEAD_START - spacing * i
 		var g = ghosts[i]
 		g.visible = step >= 0 and step < runs[i].size()
 		if g.visible:
@@ -58,9 +63,15 @@ func _physics_process(delta):
 				caught = true
 
 	if caught:
-		game_over()
+		game_over("CAUGHT!")
 	elif $Goal.get_global_rect().has_point(mouse):
 		next_wave()
+	elif time_left <= 0:
+		game_over("TIME'S UP!")
+
+func time_limit():
+	# starts at 10s, loses 0.4s a wave, never below 3s
+	return max(3.0, 10.0 - (wave - 1) * 0.4)
 
 func add_ghost():
 	var g = $Ghost.duplicate()
@@ -81,7 +92,7 @@ func next_wave():
 	$Start.position = $Goal.position
 	$Goal.position = old
 	wave += 1
-	$Info.text = "Wave %d. Click green!" % wave
+	$Info.text = "Wave %d (%.1fs). Click green!" % [wave, time_limit()]
 	if (wave - 1) % 5 == 0:
 		pick_modifier()
 
@@ -110,17 +121,28 @@ func pick_modifier():
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	choosing = false
 
-func game_over():
+func shake():
+	var tween = create_tween()
+	for i in 8:
+		var offset = Vector2(randf_range(-14, 14), randf_range(-14, 14))
+		tween.tween_property(self, "position", offset, 0.04)
+	tween.tween_property(self, "position", Vector2.ZERO, 0.04)
+
+func game_over(reason = "SMACKED A WALL!"):
 	running = false
 	over = true
-	Save.write("coins", Save.read("coins", 0) + wave - 1)
 	hide_ghosts()
+	shake()
+	Save.write("coins", Save.read("coins", 0) + wave - 1)
+
 	var screen = ColorRect.new()
-	screen.color = Color(0, 0, 0, 0.85)
+	screen.color = Color(0.9, 0.05, 0.05, 0.85)
 	screen.size = get_viewport_rect().size
 	add_child(screen)
+	create_tween().tween_property(screen, "color", Color(0, 0, 0, 0.85), 0.5)
+
 	var text = Label.new()
-	text.text = "GAME OVER\nWaves survived: %d\nTime: %.1f\n\nR = retry    M = menu" % [wave - 1, total_time]
+	text.text = "%s\nWaves survived: %d\nTime: %.1f\n\nR = retry    M = menu" % [reason, wave - 1, total_time]
 	text.size = screen.size
 	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER

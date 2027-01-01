@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://txkh1idb2jrm" path="res://icon.svg" id="1_0xm2m"]
 [ext_resource type="Script" uid="uid://cvakesd2cwep1" path="res://main.gd" id="1_h2yge"]
 [ext_resource type="Script" uid="uid://bjtvw5xvtcthe" path="res://player.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://dcxaiv0nnoj6f" path="res://walls.gd" id="4_1bvp3"]
 
 [node name="Main" type="Node2D" unique_id=478612824]
 script = ExtResource("1_h2yge")
@@ -29,7 +30,6 @@ color = Color(0.99105674, 1, 0.20247424, 1)
 [node name="Player" type="Sprite2D" parent="." unique_id=225111213]
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("1_0xm2m")
-centered = false
 script = ExtResource("1_ig7tw")
 
 [node name="Ghost" type="Sprite2D" parent="." unique_id=2019991262]
@@ -40,3 +40,6 @@ centered = false
 [node name="Info" type="Label" parent="." unique_id=94232764]
 offset_right = 40.0
 offset_bottom = 23.0
+
+[node name="Walls" type="Node2D" parent="." unique_id=1082214498]
+script = ExtResource("4_1bvp3")
